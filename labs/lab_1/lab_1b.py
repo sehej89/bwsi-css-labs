@@ -37,14 +37,36 @@ def simple_calculator(operation: str, num1: float, num2: float) -> float:
     else:
         raise ValueError("Invalid operation. Please choose from 'add', 'subtract', 'multiply', or 'divide'.")
 
+def sanitized_number(enter):
+    while True:
+        try:
+            number = float(input(enter))
+            break
+        except ValueError:
+            print("Invalid input, try again!")
+    return number
+
+def sanitized_string(enter):
+    while True:
+        try:
+            string = str(input(enter))
+            if string in ("add", "subtract", "multiply", "divide"):
+                break
+            else:
+                print("Invalid input, try again!")
+        except ValueError:
+            print("Invalid input, try again!")
+    return string
+
 def main():
     
     print(f"===== Simple Calculator =====")
 
     # Ask the user for sample input    
-    num1 = float(input("Enter the first number: "))
-    num2 = float(input("Enter the second number: "))
-    operation = input("Enter the operation (add, subtract, multiply, divide): ").strip().lower()
+    num1 = sanitized_number("Enter the first number: ")
+    num2 = sanitized_number("Enter the second number: ")
+    operation = sanitized_string("Enter the operation (add, subtract, multiply, divide): ").strip().lower()
+        
 
     # Perform the calculation and display the result
     result = simple_calculator(operation, num1, num2)
